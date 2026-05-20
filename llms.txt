@@ -1,0 +1,15 @@
+# PDF to Image - PDF to Image Converter
+
+> PDF to Image is an elite, client-side single-page application that renders PDF documents into high-quality PNG or JPEG images. Designed with privacy and performance at its core, it converts notes completely inside the local browser context with zero remote server data uploads.
+
+## Core Pages
+- [/](https://pdf-2-image.netlify.app/) - Main single-page interface for uploading PDFs, configuring quality settings, and generating/saving images.
+- [/404.html](https://pdf-2-image.netlify.app/404.html) - Custom error fallback page displaying system diagnostic feedback.
+
+## About
+- [Project Readme](https://pdf-2-image.netlify.app/README.md) - Standard project description and local startup/deployment documentation.
+
+## Services
+- [DPI Image Rendering Service](https://pdf-2-image.netlify.app/) - In-browser canvas rendering service adjusting scale factors up to 4x (288 DPI).
+- [Local Directory Save Service](https://pdf-2-image.netlify.app/) - Direct folder integration utilizing the modern Web File System Access API for promptless directory write-backs.
+

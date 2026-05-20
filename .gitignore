@@ -1,0 +1,17 @@
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Backup archives
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+
+# IDE configs
+.vscode/
+.idea/
+*.suo
+*.user
+*.workspace

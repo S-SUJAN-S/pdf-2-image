@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to Image | High-Quality PDF to Image Converter Tool</title>
+    <meta name="description" content="Convert PDF documents to high-resolution PNG or JPEG images client-side instantly and privately. Adjust render quality scale up to 4x with no uploads.">
+    <link rel="canonical" href="https://pdf-2-image.netlify.app/">
+    <meta name="theme-color" content="#0a0b10">
+    
+    <!-- Favicon & Icons -->
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Open Graph (Facebook / LinkedIn) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pdf-2-image.netlify.app/">
+    <meta property="og:title" content="PDF to Image | High-Quality PDF to Image Converter Tool">
+    <meta property="og:description" content="Convert PDF documents to high-resolution PNG or JPEG images client-side instantly and privately. Adjust render quality scale up to 4x with no uploads.">
+    <meta property="og:image" content="https://pdf-2-image.netlify.app/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PDF to Image App Interface showing high-resolution PDF page conversion cards">
+    <meta property="og:site_name" content="PDF to Image">
+    <meta property="og:locale" content="en_US">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PDF to Image | High-Quality PDF to Image Converter Tool">
+    <meta name="twitter:description" content="Convert PDF documents to high-resolution PNG or JPEG images client-side instantly and privately. Adjust render quality scale up to 4x with no uploads.">
+    <meta name="twitter:image" content="https://pdf-2-image.netlify.app/og-image.png">
+    <meta name="twitter:site" content="@pdftoimage">
+    
+    <!-- JSON-LD Structured Data Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pdf-2-image.netlify.app/#organization",
+          "name": "PDF to Image",
+          "url": "https://pdf-2-image.netlify.app/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://pdf-2-image.netlify.app/apple-touch-icon.png",
+            "width": 180,
+            "height": 180
+          },
+          "sameAs": [
+            "https://github.com/S-SUJAN-S/pdf-2-image"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pdf-2-image.netlify.app/#website",
+          "url": "https://pdf-2-image.netlify.app/",
+          "name": "PDF to Image",
+          "description": "Convert PDF documents to high-resolution images client-side instantly.",
+          "publisher": {
+            "@id": "https://pdf-2-image.netlify.app/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": "https://pdf-2-image.netlify.app/?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://pdf-2-image.netlify.app/#webpage",
+          "url": "https://pdf-2-image.netlify.app/",
+          "name": "PDF to Image | PDF to Image Converter",
+          "isPartOf": {
+            "@id": "https://pdf-2-image.netlify.app/#website"
+          },
+          "about": {
+            "@id": "https://pdf-2-image.netlify.app/#organization"
+          },
+          "description": "Convert PDF documents to high-resolution PNG or JPEG images client-side instantly and privately."
+        }
+      ]
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- App CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="glass-bg-glow"></div>
+    
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-file-pdf pdf-logo-icon"></i>
+                <h1>PDF to<span>Image</span></h1>
+            </div>
+            <p class="subtitle">Convert PDF study notes to crystal-clear images privately in your browser.</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel: Upload and Config -->
+            <section class="control-panel">
+                <!-- File Drop Zone -->
+                <div class="drop-zone" id="drop-zone">
+                    <input type="file" id="file-input" accept=".pdf" class="file-input">
+                    <div class="drop-zone-content">
+                        <div class="icon-circle">
+                            <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                        </div>
+                        <h3>Drag & drop your PDF here</h3>
+                        <p>or click to browse from your device</p>
+                        <span class="file-limits">Supports .pdf files up to 100MB</span>
+                    </div>
+                </div>
+
+                <!-- Active File Info (Hidden by default) -->
+                <div class="file-info-card" id="file-info-card" style="display: none;">
+                    <div class="file-info-header">
+                        <i class="fa-solid fa-file-invoice file-icon"></i>
+                        <div class="file-details">
+                            <span class="file-name" id="selected-file-name">Notes.pdf</span>
+                            <span class="file-size" id="selected-file-size">0.0 MB</span>
+                        </div>
+                        <button class="remove-btn" id="remove-file-btn" title="Remove PDF">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Configuration Options -->
+                <div class="config-card">
+                    <h2><i class="fa-solid fa-sliders config-icon"></i> Rendering Configuration</h2>
+                    
+                    <!-- Quality / DPI Slider -->
+                    <div class="form-group">
+                        <div class="label-with-value">
+                            <label for="quality-select">Render Resolution (Scale)</label>
+                            <span class="badge" id="dpi-badge">2x (High)</span>
+                        </div>
+                        <div class="scale-selector">
+                            <label class="scale-option">
+                                <input type="radio" name="scale" value="1" id="scale-1">
+                                <span class="scale-btn">1x<small>Standard</small></span>
+                            </label>
+                            <label class="scale-option">
+                                <input type="radio" name="scale" value="2" id="scale-2" checked>
+                                <span class="scale-btn">2x<small>High</small></span>
+                            </label>
+                            <label class="scale-option">
+                                <input type="radio" name="scale" value="3" id="scale-3">
+                                <span class="scale-btn">3x<small>Very High</small></span>
+                            </label>
+                            <label class="scale-option">
+                                <input type="radio" name="scale" value="4" id="scale-4">
+                                <span class="scale-btn">4x<small>Ultra HD</small></span>
+                            </label>
+                        </div>
+                        <p class="help-text">Higher resolutions output sharper text but result in larger image file sizes.</p>
+                    </div>
+
+                    <!-- Output Image Format -->
+                    <div class="form-group">
+                        <label for="format-select">Output Format</label>
+                        <div class="custom-select-wrapper">
+                            <select id="format-select" class="custom-select">
+                                <option value="png" selected>PNG (Lossless - Best for text/notes)</option>
+                                <option value="jpeg">JPEG (Compressed - Smallest file size)</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                    </div>
+
+                    <!-- Action Trigger -->
+                    <button class="btn btn-primary btn-block" id="convert-btn" disabled>
+                        <i class="fa-solid fa-bolt"></i> Generate Images
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Panel: Status, Preview, & Downloads -->
+            <section class="output-panel">
+                <!-- Status Card (Conversion Progress) -->
+                <div class="status-card" id="status-card" style="display: none;">
+                    <div class="status-header">
+                        <span class="status-title" id="status-text">Processing pages...</span>
+                        <span class="status-percentage" id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="status-sub">
+                        <span id="page-count-status">Page 0 of 0</span>
+                    </div>
+                </div>
+
+                <!-- Output Controls / Actions -->
+                <div class="output-actions-card" id="output-actions-card" style="display: none;">
+                    <div class="actions-info">
+                        <h3>Generated Images</h3>
+                        <p id="total-converted-txt">0 pages converted successfully.</p>
+                    </div>
+                    <div class="actions-buttons">
+                        <button class="btn btn-secondary" id="clear-all-btn">
+                            <i class="fa-solid fa-trash-can"></i> Clear All
+                        </button>
+                        <button class="btn btn-success" id="download-zip-btn">
+                            <i class="fa-solid fa-file-zipper"></i> Download All (ZIP)
+                        </button>
+                        <button class="btn btn-primary" id="save-local-btn" style="background: linear-gradient(135deg, #4361ee, #9d4edd);">
+                            <i class="fa-solid fa-folder-open"></i> Save to Local Folder
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Empty State (Shows when no file uploaded/converted) -->
+                <div class="empty-state-view" id="empty-state">
+                    <div class="empty-icon-wrapper">
+                        <i class="fa-regular fa-image"></i>
+                    </div>
+                    <h3>No images generated yet</h3>
+                    <p>Select a PDF notes file, configure the render scale, and click "Generate Images" to begin.</p>
+                </div>
+
+                <!-- Gallery Preview Grid -->
+                <div class="gallery-grid" id="gallery-grid" style="display: none;">
+                    <!-- Dynamically generated image items will go here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Image Preview Modal -->
+    <div class="modal" id="image-modal" style="display: none;">
+        <span class="modal-close" id="modal-close-btn">&times;</span>
+        <div class="modal-content-wrapper">
+            <img class="modal-content-img" id="modal-img" src="" alt="Full-size page preview">
+            <div class="modal-caption" id="modal-caption">Page 1</div>
+            <a href="#" class="btn btn-success modal-download" id="modal-download-btn" download>
+                <i class="fa-solid fa-download"></i> Download This Page
+            </a>
+        </div>
+    </div>
+
+    <!-- PDF.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <!-- JSZip CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
+
+
